@@ -1,0 +1,32 @@
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - DRIVE_MODE=${DRIVE_MODE:-local}
+      - LOCAL_DRIVE_PATH=/app/nimbus_sample_data/drive_upload
+      - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-sentence_transformers}
+      - VECTOR_BACKEND=${VECTOR_BACKEND:-faiss}
+    volumes:
+      - rag_data:/app/data
+    restart: unless-stopped
+
+  # Optional OpenSearch backend (enable with: docker compose --profile opensearch up)
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    profiles: ["opensearch"]
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+
+volumes:
+  rag_data:
+  opensearch_data:

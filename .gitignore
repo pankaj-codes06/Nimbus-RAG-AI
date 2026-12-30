@@ -1,0 +1,21 @@
+# Runtime & local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+data/
+.env
+token.json
+credentials.json
+client_secret*.json
+*gdrive_token*.json
+service-account*.json
+.DS_Store
+
+# Don't commit large downloaded model caches
+models/
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/dist/

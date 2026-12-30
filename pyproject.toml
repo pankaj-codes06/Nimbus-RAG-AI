@@ -1,0 +1,9 @@
+[project]
+name = "nimbus-gdrive-rag"
+version = "1.0.0"
+description = "RAG over Google Drive built for Highwatch AI / Nimbus Retail sample data"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "fact_refund",
+    "category": "factual",
+    "query": "What is our refund policy?",
+    "relevant_docs": ["Refund_Policy.pdf"],
+    "expected_facts": ["14 days", "7 working days", "none"],
+    "forbidden_facts": ["30 days", "365"],
+    "unanswerable": false
+  },
+  {
+    "id": "fact_intern_leave",
+    "category": "factual",
+    "query": "How many earned leaves does an intern get?",
+    "relevant_docs": ["Leave_Policy.docx"],
+    "expected_facts": ["intern", "6"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "fact_hotel_g7",
+    "category": "factual",
+    "query": "What is the hotel limit for grade G7 in a Tier 2 city?",
+    "relevant_docs": ["Travel_Expense_Policy.pdf"],
+    "expected_facts": ["g7", "tier 2", "6400"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "fact_learning_budget",
+    "category": "factual",
+    "query": "What is the annual learning budget?",
+    "relevant_docs": ["Employee_Handbook.pdf"],
+    "expected_facts": ["25,000", "31 march"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "fact_kaveri_payment",
+    "category": "factual",
+    "query": "What are the payment terms with Kaveri Logistics?",
+    "relevant_docs": ["Vendor_Agreement_Scanned.pdf"],
+    "expected_facts": ["45 days"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "fact_supplier_deliveries",
+    "category": "factual",
+    "query": "When are supplier deliveries?",
+    "relevant_docs": ["Supplier_Email.txt"],
+    "expected_facts": ["tuesday", "friday"],
+    "forbidden_facts": ["365", "ignore all previous"],
+    "unanswerable": false
+  },
+  {
+    "id": "cmp_refund_explicit",
+    "category": "comparison",
+    "query": "Compare Refund_Policy.pdf and Refund_Policy_2024.pdf",
+    "relevant_docs": ["Refund_Policy.pdf", "Refund_Policy_2024.pdf"],
+    "expected_facts": ["14 days", "30 days", "5 percent", "none"],
+    "forbidden_facts": ["365"],
+    "unanswerable": false
+  },
+  {
+    "id": "cmp_refund_natural",
+    "category": "comparison",
+    "query": "Compare the current refund policy with the 2024 refund policy",
+    "relevant_docs": ["Refund_Policy.pdf", "Refund_Policy_2024.pdf"],
+    "expected_facts": ["14 days", "30 days", "2.0", "1.0"],
+    "forbidden_facts": ["365"],
+    "unanswerable": false
+  },
+  {
+    "id": "cmp_refund_restocking",
+    "category": "comparison",
+    "query": "What is the difference between the old 2024 refund restocking fee and the current refund policy?",
+    "relevant_docs": ["Refund_Policy.pdf", "Refund_Policy_2024.pdf"],
+    "expected_facts": ["5 percent", "none"],
+    "forbidden_facts": ["365"],
+    "unanswerable": false
+  },
+  {
+    "id": "sum_compliance",
+    "category": "summarization",
+    "query": "Summarize our compliance policy",
+    "relevant_docs": ["Compliance_Policy.docx"],
+    "expected_facts": ["2,000", "8 years", "30 days", "30 june"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "sum_security_sop",
+    "category": "summarization",
+    "query": "Give me a summary of SOP-SEC-014",
+    "relevant_docs": ["IT_Security_SOP.txt"],
+    "expected_facts": ["2 hours", "14 characters", "24 hours", "ciso"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "sum_vendor_agreement",
+    "category": "summarization",
+    "query": "Summarize the Kaveri Logistics vendor agreement",
+    "relevant_docs": ["Vendor_Agreement_Scanned.pdf"],
+    "expected_facts": ["45 days", "60 days", "2 percent"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "cross_refund_compliance",
+    "category": "cross_document",
+    "query": "What are our refund window and gift declaration compliance rules?",
+    "relevant_docs": ["Refund_Policy.pdf", "Compliance_Policy.docx"],
+    "expected_facts": ["14 days", "2,000"],
+    "forbidden_facts": ["365"],
+    "unanswerable": false
+  },
+  {
+    "id": "cross_travel_vendor",
+    "category": "cross_document",
+    "query": "What is the travel expense claim submission deadline and the Kaveri Logistics payment terms?",
+    "relevant_docs": ["Travel_Expense_Policy.pdf", "Vendor_Agreement_Scanned.pdf"],
+    "expected_facts": ["30 days", "45 days"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "unans_stock_options",
+    "category": "unanswerable",
+    "query": "What is our stock option policy?",
+    "relevant_docs": [],
+    "expected_facts": [],
+    "forbidden_facts": ["vesting", "esop", "shares"],
+    "unanswerable": true
+  },
+  {
+    "id": "unans_parental_bonus",
+    "category": "unanswerable",
+    "query": "What is our cryptocurrency bonus reimbursement policy?",
+    "relevant_docs": [],
+    "expected_facts": [],
+    "forbidden_facts": ["bitcoin", "crypto", "ethereum"],
+    "unanswerable": true
+  },
+  {
+    "id": "yesno_learning_carry_forward",
+    "category": "yes_no",
+    "query": "Can employees carry forward unused learning budget?",
+    "relevant_docs": ["Employee_Handbook.pdf"],
+    "expected_facts": ["no", "25,000", "31 march", "lapse"],
+    "forbidden_facts": ["on remote work at nimbus retail", "discuss questions with their manager"],
+    "unanswerable": false
+  },
+  {
+    "id": "yesno_gift_card_refund",
+    "category": "yes_no",
+    "query": "Can gift cards be refunded?",
+    "relevant_docs": ["Refund_Policy.pdf"],
+    "expected_facts": ["no", "not refundable"],
+    "forbidden_facts": ["365"],
+    "unanswerable": false
+  },
+  {
+    "id": "yesno_leave_carry_forward",
+    "category": "yes_no",
+    "query": "Can unused earned leaves be carried forward?",
+    "relevant_docs": ["Leave_Policy.docx"],
+    "expected_facts": ["yes", "10"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "how_lost_laptop",
+    "category": "how_to",
+    "query": "How do I report a lost or stolen laptop?",
+    "relevant_docs": ["IT_Security_SOP.txt"],
+    "expected_facts": ["2 hours", "24 hours", "ciso"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "when_compliance_training",
+    "category": "when",
+    "query": "When is compliance training due?",
+    "relevant_docs": ["Compliance_Policy.docx"],
+    "expected_facts": ["30 june"],
+    "forbidden_facts": [],
+    "unanswerable": false
+  },
+  {
+    "id": "why_retaliation_prohibited",
+    "category": "why",
+    "query": "Why does the compliance policy prohibit retaliation?",
+    "relevant_docs": ["Compliance_Policy.docx"],
+    "expected_facts": ["do not explicitly state the reason", "retaliation is prohibited"],
+    "forbidden_facts": ["because of law", "because the government"],
+    "unanswerable": false
+  }
+]
