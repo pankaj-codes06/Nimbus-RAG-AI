@@ -6,6 +6,16 @@ A full-stack **Retrieval-Augmented Generation (RAG)** knowledge assistant over *
 
 ---
 
+## Project Demo
+
+Walk through Nimbus RAG AI end-to-end — document ingestion, Google Drive sync, hybrid retrieval, and grounded Q&A with chunk-level citations:
+
+> **[▶ Watch Project Demo](https://drive.google.com/file/d/1i7UEYUtaF9MIaexZ5h3lM0M6U8v4AclV/view?usp=sharing)**
+
+*Opens the demo video in Google Drive.*
+
+---
+
 ## Features
 
 ### Implemented
